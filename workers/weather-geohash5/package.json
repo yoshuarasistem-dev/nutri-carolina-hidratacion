@@ -1,0 +1,15 @@
+{
+  "name": "@nutri-carolina/weather-geohash5",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Proxy climático gratuito ($0/mes) con caché Geohash-5 sobre MET Norway (CC BY 4.0)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "typescript": "^5.8.0"
+  }
+}

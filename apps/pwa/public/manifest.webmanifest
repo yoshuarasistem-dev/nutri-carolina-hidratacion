@@ -1,0 +1,20 @@
+{
+  "name": "Hidratación Consciente · Nutrióloga Carolina Abarca",
+  "short_name": "Hidratación Carolina",
+  "description": "Seguimiento amable de hidratación y cápsulas visuales educativas con enfoque No Peso-Centrista.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#9B3653",
+  "lang": "es-MX",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

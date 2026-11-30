@@ -1,0 +1,59 @@
+{
+  "id": "agua_y_el_20_que_comes",
+  "title": "Tu plato también cuenta (~20%)",
+  "category": "Bases sin culpa",
+  "theme": "editorial_carolina",
+  "durationHintSec": 26,
+  "clinicalTag": "NASEM / EFSA -20% aporte alimentario",
+  "linkedModule": "hoy",
+  "scenes": [
+    {
+      "id": "E01",
+      "durationSec": 6.5,
+      "drawDurationSec": 2.3,
+      "transitionOut": "magnetic_wipe_lr",
+      "transitionDurationSec": 0.65,
+      "artwork": "water_food_20",
+      "variant": 0,
+      "kicker": "Mito vs. Ciencia",
+      "headline": "¿Todo viene de un vaso?",
+      "subtitle": "Cerca del 20% de tu agua viene de los alimentos diarios."
+    },
+    {
+      "id": "E02",
+      "durationSec": 6.5,
+      "drawDurationSec": 2.4,
+      "transitionOut": "magnetic_wipe_rl",
+      "transitionDurationSec": 0.65,
+      "artwork": "water_food_20",
+      "variant": 1,
+      "kicker": "Frutas, verduras y caldos",
+      "headline": "Sumar sin presión",
+      "subtitle": "Descontando comida, 2.2 a 3 L en bebidas es solo una guía."
+    },
+    {
+      "id": "E03",
+      "durationSec": 6.5,
+      "drawDurationSec": 2.2,
+      "transitionOut": "magnetic_wipe_lr",
+      "transitionDurationSec": 0.65,
+      "artwork": "water_food_20",
+      "variant": 2,
+      "kicker": "Enfoque No Peso-Centrista",
+      "headline": "Escucha tu sed real",
+      "subtitle": "Sin básculas ni metas rígidas: acompaña tu cuerpo con calma."
+    },
+    {
+      "id": "E04",
+      "durationSec": 6.5,
+      "drawDurationSec": 2.2,
+      "transitionOut": "none",
+      "transitionDurationSec": 0,
+      "artwork": "water_food_20",
+      "variant": 3,
+      "kicker": "Ritmo fisiológico",
+      "headline": "Sorbos constantes",
+      "subtitle": "Evita tomar más de 0.8 L en una hora; ve poco a poco."
+    }
+  ]
+}

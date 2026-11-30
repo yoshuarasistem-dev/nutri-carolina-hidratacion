@@ -1,0 +1,39 @@
+====================================================================
+HIDRATACIÓN CONSCIENTE — NUTRIÓLOGA CAROLINA ABARCA (@nutriologacarolinaa)
+Guía rápida para instalar y probar el APK v1.1 en Android (Local-First)
+====================================================================
+
+NOVEDADES EN v1.1 (Inspirado en pedagogía «Contenidos en Grafos» de Fiscus)
+- CERO dependencias externas (tipografía local nativa y diagramas SVG propios):
+  arranque instantáneo y 100% funcional sin internet.
+- Mini-Curso interactivo «Aprende sin culpa» (pestaña Guías -> Mini-Curso):
+  * 7 micro-lecciones paso a paso (2 min c/u) con bloques "Para recordar",
+    "Practica hoy", "Atención" y "Para profundizar", más diagramas SVG ampliables.
+  * Evaluación práctica por escenarios ramificados ("Tu camino", 6 decisiones):
+    si eliges otra opción, explica el porqué con calma sin restar puntos.
+  * Progreso guardado localmente ("Continuar donde te quedaste").
+- Buscador local instantáneo sin acentos (botón lupa arriba) y Modo Nocturno
+  cálido (botón luna/sol arriba).
+
+1. CÓMO INSTALAR EN TU CELULAR ANDROID
+   - Descarga el archivo: Hidratacion_Carolina_Abarca_v1.1.apk
+   - Tócalo desde "Descargas" o la app de Google Drive en tu teléfono.
+   - Si ya instalaste la v1.0, Android actualizará directo conservando tu bóveda;
+     si es primera vez y pide permiso ("Instalar apps desconocidas"), activa
+     "Permitir desde esta fuente" y toca "Instalar".
+   - Al abrirla por primera vez verás la pantalla de Consentimiento Expreso
+     (LFPDPPP 2025 / SABG): marca la casilla y presiona "Comenzar mi acompañamiento".
+
+2. CÓMO USAR EL ESTUDIO ADMIN (TEXTO A VIDEO + REELS)
+   - Entra a "Cápsulas y Redes" -> "Estudio Admin (Crear / Conectar)"
+     (o desde el final de la pestaña "Consulta").
+   - PIN inicial de prueba: 1342  (cámbialo en la subpestaña "3. Red JSON y Respaldo").
+   - Desde ahí puedes:
+     a) "1. Texto a Animación": escribe párrafos separados por línea en blanco,
+        genera escenas animadas Pizarra 90s / LCD Neón, publícalas directo en la app,
+        graba/comparte el video para Instagram Reels o descarga el guion .json.
+     b) "2. Conectar Reel (Instagram)": pega el enlace del Reel subido a Instagram;
+        el video permanece alojado en Instagram (0 MB extra en la app) con portada
+        Pizarra 90s + botón "Abrir" y visor bajo clic.
+     c) "3. Red JSON y Respaldo": exporta tu feed_carolina.json o conecta una URL pública
+        gratuita ($0/mes) para sincronizar nuevas cápsulas en los celulares de pacientes.

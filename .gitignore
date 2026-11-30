@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env*
+
+# Build artifacts & heavy binaries
+apps/pwa/dist/
+apps/pwa/android/.gradle/
+apps/pwa/android/build/
+apps/pwa/android/app/build/
+apps/pwa/android/capacitor-cordova-android-plugins/build/
+apps/pwa/android/local.properties
+workers/weather-geohash5/.wrangler/
+output_videos/*.mp4
+output_videos/qc_frames/
+output_apk/*.apk

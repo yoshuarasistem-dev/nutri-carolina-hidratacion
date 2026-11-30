@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --bg-page: #FAF6F0;
+    --bg-card: #FFFDF9;
+    --border-soft: #E3D5CA;
+    --ink-main: #242024;
+    --ink-muted: #6A5E63;
+  }
+
+  :root[data-theme="dark"] {
+    --bg-page: #141215;
+    --bg-card: #1F1B20;
+    --border-soft: #362E37;
+    --ink-main: #F5EFEA;
+    --ink-muted: #C2B6BE;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--ink-main);
+    background-image: radial-gradient(color-mix(in srgb, var(--border-soft) 55%, transparent) 0.9px, transparent 0.9px);
+    background-size: 20px 20px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Harmonious warm dark-mode surface & text overrides inspired by Fiscus theme tokens */
+:root[data-theme="dark"] .bg-\[\#FAF6F0\],
+:root[data-theme="dark"] .bg-\[\#FAF6F0\]\/90 {
+  background-color: #161317 !important;
+}
+
+:root[data-theme="dark"] .bg-\[\#FFFDF9\],
+:root[data-theme="dark"] .bg-\[\#FFFDF9\]\/95 {
+  background-color: #1F1B20 !important;
+}
+
+:root[data-theme="dark"] .bg-\[\#F4E2EA\],
+:root[data-theme="dark"] .bg-\[\#F4E2EA\]\/60,
+:root[data-theme="dark"] .bg-\[\#F4E2EA\]\/40 {
+  background-color: #36202B !important;
+}
+
+:root[data-theme="dark"] .bg-\[\#F5F8F2\],
+:root[data-theme="dark"] .bg-\[\#EEF5E6\] {
+  background-color: #1E291D !important;
+}
+
+:root[data-theme="dark"] .border-\[\#E3D5CA\],
+:root[data-theme="dark"] .border-\[\#EAE0D7\],
+:root[data-theme="dark"] .border-\[\#DFD1C6\],
+:root[data-theme="dark"] .border-\[\#EFE5DC\] {
+  border-color: #382F39 !important;
+}
+
+:root[data-theme="dark"] .text-\[\#242024\] {
+  color: #F5EFEA !important;
+}
+
+:root[data-theme="dark"] .text-\[\#6A5E63\],
+:root[data-theme="dark"] .text-\[\#4A4448\],
+:root[data-theme="dark"] .text-\[\#8B7D82\] {
+  color: #C7BAC3 !important;
+}
+
+:root[data-theme="dark"] .text-\[\#9B3653\] {
+  color: #EA89A6 !important;
+}
+
+:root[data-theme="dark"] .text-\[\#526B36\],
+:root[data-theme="dark"] .text-\[\#5C7A3C\],
+:root[data-theme="dark"] .text-\[\#3C5524\] {
+  color: #A7C77D !important;
+}
+
+@keyframes gentle-wave {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-12px);
+  }
+}
+
+.animate-wave {
+  animation: gentle-wave 4.5s ease-in-out infinite;
+}

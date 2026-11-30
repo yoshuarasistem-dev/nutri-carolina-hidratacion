@@ -1,0 +1,8 @@
+name = "nutri-carolina-weather-geohash5"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+# REEMPLAZAR antes de desplegar en producción con tu dominio y correo real (requisito api.met.no)
+MET_USER_AGENT = "NutriCarolinaHidratacion/1.0 (+https://instagram.com/nutriologacarolinaa)"
+CACHE_TTL_SECONDS = "3600"

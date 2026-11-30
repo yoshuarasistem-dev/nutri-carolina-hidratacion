@@ -1,0 +1,23 @@
+{
+  "name": "nutri-carolina-hidratacion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma gratuita ($0/mes) de hidratación consciente y motor de videos educativos 90s para Nutrióloga Carolina Abarca (@nutriologacarolinaa)",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "workers/*"
+  ],
+  "scripts": {
+    "dev:pwa": "npm --workspace=apps/pwa run dev",
+    "build:pwa": "npm --workspace=apps/pwa run build",
+    "preview:pwa": "npm --workspace=apps/pwa run preview",
+    "typecheck": "npm --workspace=apps/pwa run typecheck && npm --workspace=workers/weather-geohash5 run typecheck",
+    "render:demos": "npm --workspace=packages/video-engine-90s run render:demos",
+    "test": "node --test packages/video-engine-90s/tests/*.test.mjs apps/pwa/tests/*.test.mjs workers/weather-geohash5/tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

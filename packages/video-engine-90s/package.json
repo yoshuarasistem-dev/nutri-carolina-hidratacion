@@ -1,0 +1,17 @@
+{
+  "name": "@nutri-carolina/video-engine-90s",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Motor determinístico procedural 2D Pizarra Mágica 90s + Puntos/Nodos de Colores",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "render:demos": "node cli/render.mjs --demos",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}

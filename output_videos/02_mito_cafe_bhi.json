@@ -1,0 +1,59 @@
+{
+  "id": "mito_cafe_bhi",
+  "title": "¿El café deshidrata? (BHI 1:1)",
+  "category": "Bebidas y ciencia",
+  "theme": "lcd_neon",
+  "durationHintSec": 26,
+  "clinicalTag": "Maughan 2016 — BHI",
+  "linkedModule": "bebidas",
+  "scenes": [
+    {
+      "id": "E01",
+      "durationSec": 6.5,
+      "drawDurationSec": 2.4,
+      "transitionOut": "lcd_pulse",
+      "transitionDurationSec": 0.45,
+      "artwork": "coffee_bhi_balance",
+      "variant": 0,
+      "kicker": "Duda de consulta",
+      "headline": "¿El café resta agua?",
+      "subtitle": "Mucha gente deja su café por miedo a deshidratarse."
+    },
+    {
+      "id": "E02",
+      "durationSec": 6.5,
+      "drawDurationSec": 2.4,
+      "transitionOut": "magnetic_wipe_lr",
+      "transitionDurationSec": 0.65,
+      "artwork": "coffee_bhi_balance",
+      "variant": 1,
+      "kicker": "Estudio BHI (Maughan)",
+      "headline": "Hidratación casi 1:1",
+      "subtitle": "En consumo habitual, café y té suman líquido igual que agua."
+    },
+    {
+      "id": "E03",
+      "durationSec": 6.5,
+      "drawDurationSec": 2.3,
+      "transitionOut": "lcd_pulse",
+      "transitionDurationSec": 0.45,
+      "artwork": "coffee_bhi_balance",
+      "variant": 2,
+      "kicker": "Retención en reposo",
+      "headline": "Leche y suero destacan",
+      "subtitle": "Solo leche y suero oral retienen un poco más en reposo."
+    },
+    {
+      "id": "E04",
+      "durationSec": 6.5,
+      "drawDurationSec": 2.2,
+      "transitionOut": "none",
+      "transitionDurationSec": 0,
+      "artwork": "coffee_bhi_balance",
+      "variant": 3,
+      "kicker": "Cuidado práctico",
+      "headline": "Cuida tu descanso",
+      "subtitle": "Tu café matutino cuenta; modera cafeína cerca de dormir."
+    }
+  ]
+}
