@@ -80,8 +80,8 @@ export function App() {
     }
   }, [themeMode]);
 
-    useEffect() => {
-      loadAppState().then((s)) => {
+    useEffect(() => {
+      loadAppState().then((s) => {
         if (!s.consent?.accepted) {
           const withConsent: PersistedAppState = {
             ...s,
@@ -93,7 +93,7 @@ export function App() {
             },
           };
           setState(withConsent);
-          saveAppState(withConsent).catch() => {});
+          saveAppState(withConsent).catch(() => {});
         } else {
           setState(s);
         }
