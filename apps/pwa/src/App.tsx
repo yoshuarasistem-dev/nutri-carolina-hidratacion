@@ -248,7 +248,7 @@ export function App() {
                 {state.socialAccounts.displayName}
               </p>
               <p className="text-[11px] font-semibold text-[#C24968] truncate mt-0.5">
-                {state.socialAccounts.instagramHandle} · B.E.B.E.R. &amp; Nutrición
+                {state.socialAccounts.instagramHandle} · Nutrióloga Carolina Abarca
               </p>
             </div>
           </div>
