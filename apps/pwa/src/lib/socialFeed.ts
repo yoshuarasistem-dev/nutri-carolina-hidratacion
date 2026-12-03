@@ -21,7 +21,7 @@ export interface SocialAccountsConfig {
 }
 
 export const DEFAULT_SOCIAL_ACCOUNTS: SocialAccountsConfig = {
-  displayName: 'Carolina Abarca',
+  displayName: 'Nutrióloga Carolina Abarca',
   instagramHandle: '@nutriologacarolinaa',
   instagramUrl: 'https://www.instagram.com/nutriologacarolinaa/',
   tiktokUrl: '',
