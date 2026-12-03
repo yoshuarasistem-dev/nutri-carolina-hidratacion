@@ -1,5 +1,12 @@
-const CACHE_NAME = 'carolina-hidratacion-v2';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'carolina-hidratacion-v4';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon.svg',
+  './logo-corazon-trigo.png',
+  './carolina-foto-profesional.jpg',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

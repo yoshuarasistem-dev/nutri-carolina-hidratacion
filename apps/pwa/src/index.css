@@ -2,95 +2,354 @@
 
 @layer base {
   :root {
-    --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
-    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --bg-page: #FAF6F0;
-    --bg-card: #FFFDF9;
-    --border-soft: #E3D5CA;
-    --ink-main: #242024;
-    --ink-muted: #6A5E63;
+    --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-display: "Fredoka", "Poppins", system-ui, -apple-system, sans-serif;
+    --font-editorial: "Fraunces", Georgia, Cambria, serif;
+
+    /* Carolina Muse Editorial + Playful Wellness Tokens */
+    --bg-page: #FBF6EC;
+    --bg-soft: #F5EEDF;
+    --bg-card: #FFFEFA;
+    --border-soft: #E6DCC8;
+    --border-line: #EFE7D6;
+    --ink-main: #2C3524;
+    --ink-muted: #59684E;
+
+    --sage: #8AA86B;
+    --sage-dark: #56703A;
+    --sage-mid: #B9CBA0;
+    --sage-light: #EEF3E1;
+    --olive: #A9BC7A;
+
+    --pink: #C24968;
+    --pink-dark: #A23652;
+    --pink-light: #FCEEF1;
+    --pink-soft: #F2C9D2;
+
+    --gold: #C08A2D;
+    --gold-soft: #EFD9A7;
+    --cream: #FFF6E0;
+
+    --ocean: #0369A1;
+    --ocean-light: #E0F2FE;
+    --ocean-deep: #0A2A5E;
+
+    --shadow-muse: 0 2px 6px rgba(84, 66, 28, 0.05), 0 14px 34px rgba(84, 66, 28, 0.07);
+    --shadow-muse-sm: 0 1px 3px rgba(84, 66, 28, 0.06), 0 6px 16px rgba(84, 66, 28, 0.06);
+    --shadow-muse-hover: 0 2px 6px rgba(84, 66, 28, 0.06), 0 16px 32px rgba(84, 66, 28, 0.12);
   }
 
   :root[data-theme="dark"] {
-    --bg-page: #141215;
-    --bg-card: #1F1B20;
-    --border-soft: #362E37;
-    --ink-main: #F5EFEA;
-    --ink-muted: #C2B6BE;
+    --bg-page: #191C15;
+    --bg-soft: #20241B;
+    --bg-card: #24281E;
+    --border-soft: #3B4131;
+    --border-line: #333929;
+    --ink-main: #F2EFE4;
+    --ink-muted: #B3BCA6;
+
+    --sage-light: #2C3822;
+    --pink-light: #38222A;
+    --cream: #322A15;
+    --ocean-light: #132C42;
+
+    --shadow-muse: 0 2px 6px rgba(0, 0, 0, 0.35), 0 14px 34px rgba(0, 0, 0, 0.42);
+    --shadow-muse-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.32);
+    --shadow-muse-hover: 0 2px 6px rgba(0, 0, 0, 0.4), 0 16px 32px rgba(0, 0, 0, 0.48);
   }
 
   body {
     font-family: var(--font-sans);
+    background: linear-gradient(180deg, #FBEDEF 0px, #FBF3E4 320px, #F3F6E6 780px, var(--bg-page) 1200px);
     background-color: var(--bg-page);
     color: var(--ink-main);
-    background-image: radial-gradient(color-mix(in srgb, var(--border-soft) 55%, transparent) 0.9px, transparent 0.9px);
-    background-size: 20px 20px;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow-x: clip;
   }
 
-  h1, h2, h3, .font-editorial {
-    font-family: var(--font-serif);
+  :root[data-theme="dark"] body {
+    background: linear-gradient(180deg, #2A1D22 0px, #20211A 360px, #191C15 960px);
+    background-color: var(--bg-page);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
   }
 }
 
-/* Harmonious warm dark-mode surface & text overrides inspired by Fiscus theme tokens */
-:root[data-theme="dark"] .bg-\[\#FAF6F0\],
-:root[data-theme="dark"] .bg-\[\#FAF6F0\]\/90 {
-  background-color: #161317 !important;
+/* Semantic Muse surfaces used consistently across light & dark themes */
+.muse-surface {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-muse);
 }
 
+.muse-surface-soft {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+}
+
+.muse-cream {
+  background-color: var(--cream);
+  border: 1px solid var(--gold-soft);
+}
+
+:root[data-theme="dark"] .muse-cream {
+  border-color: #5C4920;
+}
+
+.muse-sage {
+  background-color: var(--sage-light);
+  border: 1px solid rgba(138, 168, 107, 0.35);
+}
+
+.muse-pink {
+  background-color: var(--pink-light);
+  border: 1px solid rgba(194, 73, 104, 0.28);
+}
+
+.muse-ocean {
+  background-color: var(--ocean-light);
+  border: 1px solid rgba(3, 105, 161, 0.24);
+}
+
+.muse-topbar {
+  background-color: rgba(255, 254, 250, 0.92);
+  border-color: var(--border-soft);
+}
+
+:root[data-theme="dark"] .muse-topbar {
+  background-color: rgba(25, 28, 21, 0.92);
+  border-color: #3B4131;
+}
+
+.muse-bottombar {
+  background-color: rgba(255, 254, 250, 0.96);
+  border-color: var(--border-soft);
+}
+
+:root[data-theme="dark"] .muse-bottombar {
+  background-color: rgba(25, 28, 21, 0.96);
+  border-color: #3B4131;
+}
+
+:root[data-theme="dark"] .muse-bottle-marks {
+  color: rgba(186, 230, 253, 0.72) !important;
+}
+
+/* Harmonized overrides so existing palette classes adapt gracefully to dark olive-cocoa theme */
+:root[data-theme="dark"] .bg-white,
+:root[data-theme="dark"] .bg-\[\#FFFEFA\],
 :root[data-theme="dark"] .bg-\[\#FFFDF9\],
-:root[data-theme="dark"] .bg-\[\#FFFDF9\]\/95 {
-  background-color: #1F1B20 !important;
+:root[data-theme="dark"] .bg-\[\#FFFDF9\]\/95,
+:root[data-theme="dark"] .bg-\[\#FFFEFA\]\/90 {
+  background-color: #24281E !important;
 }
 
+:root[data-theme="dark"] .bg-\[\#FBF6EC\],
+:root[data-theme="dark"] .bg-\[\#FAF6F0\],
+:root[data-theme="dark"] .bg-\[\#FAF6F0\]\/90,
+:root[data-theme="dark"] .bg-\[\#F5EEDF\] {
+  background-color: #1D2118 !important;
+}
+
+:root[data-theme="dark"] .bg-\[\#FCEEF1\],
 :root[data-theme="dark"] .bg-\[\#F4E2EA\],
 :root[data-theme="dark"] .bg-\[\#F4E2EA\]\/60,
 :root[data-theme="dark"] .bg-\[\#F4E2EA\]\/40 {
-  background-color: #36202B !important;
+  background-color: #38222A !important;
 }
 
+:root[data-theme="dark"] .bg-\[\#EEF3E1\],
 :root[data-theme="dark"] .bg-\[\#F5F8F2\],
 :root[data-theme="dark"] .bg-\[\#EEF5E6\] {
-  background-color: #1E291D !important;
+  background-color: #293620 !important;
 }
 
+:root[data-theme="dark"] .bg-\[\#FFF6E0\] {
+  background-color: #322A15 !important;
+}
+
+:root[data-theme="dark"] .border-\[\#E6DCC8\],
 :root[data-theme="dark"] .border-\[\#E3D5CA\],
 :root[data-theme="dark"] .border-\[\#EAE0D7\],
 :root[data-theme="dark"] .border-\[\#DFD1C6\],
-:root[data-theme="dark"] .border-\[\#EFE5DC\] {
-  border-color: #382F39 !important;
+:root[data-theme="dark"] .border-\[\#EFE5DC\],
+:root[data-theme="dark"] .border-\[\#EFE7D6\] {
+  border-color: #3B4131 !important;
 }
 
+:root[data-theme="dark"] .text-\[\#2C3524\],
 :root[data-theme="dark"] .text-\[\#242024\] {
-  color: #F5EFEA !important;
+  color: #F2EFE4 !important;
 }
 
+:root[data-theme="dark"] .text-\[\#59684E\],
 :root[data-theme="dark"] .text-\[\#6A5E63\],
 :root[data-theme="dark"] .text-\[\#4A4448\],
 :root[data-theme="dark"] .text-\[\#8B7D82\] {
-  color: #C7BAC3 !important;
+  color: #B3BCA6 !important;
 }
 
-:root[data-theme="dark"] .text-\[\#9B3653\] {
-  color: #EA89A6 !important;
+:root[data-theme="dark"] .text-\[\#C24968\],
+:root[data-theme="dark"] .text-\[\#9B3653\],
+:root[data-theme="dark"] .text-\[\#A23652\] {
+  color: #F29AB0 !important;
 }
 
+:root[data-theme="dark"] .text-\[\#56703A\],
 :root[data-theme="dark"] .text-\[\#526B36\],
 :root[data-theme="dark"] .text-\[\#5C7A3C\],
 :root[data-theme="dark"] .text-\[\#3C5524\] {
-  color: #A7C77D !important;
+  color: #A9BC7A !important;
 }
 
+/* Signature Metamorfosis animated water bottle */
+.bottle-shell {
+  width: 146px;
+  height: 292px;
+  border: 5px solid #0369A1;
+  border-radius: 26px 26px 36px 36px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-soft);
+  box-shadow: 0 16px 32px rgba(43, 123, 187, 0.22);
+}
+
+:root[data-theme="dark"] .bottle-shell {
+  border-color: #38BDF8;
+  background: #142230;
+}
+
+.bottle-shell::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 18px;
+  background: #0369A1;
+  border-radius: 0 0 10px 10px;
+  z-index: 4;
+}
+
+:root[data-theme="dark"] .bottle-shell::before {
+  background: #38BDF8;
+}
+
+.bottle-shell::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 30px;
+  bottom: 18px;
+  width: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bottle-water {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, #7DD3FC 0%, #38BDF8 45%, #0284C7 100%);
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bottle-water::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -24px;
+  right: -24px;
+  height: 12px;
+  background: linear-gradient(180deg, rgba(186, 230, 253, 0.95) 0%, rgba(125, 211, 252, 0.85) 100%);
+  border-radius: 45% 55% 40% 60%;
+  animation: gentle-wave 4.2s ease-in-out infinite;
+}
+
+/* Playful Muse keyframes */
 @keyframes gentle-wave {
   0%, 100% {
     transform: translateX(0px);
   }
   50% {
-    transform: translateX(-12px);
+    transform: translateX(18px);
+  }
+}
+
+@keyframes otter-wiggle {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(-3px);
+  }
+}
+
+@keyframes pop-plate {
+  0% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes notif-drop {
+  from {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 
 .animate-wave {
-  animation: gentle-wave 4.5s ease-in-out infinite;
+  animation: gentle-wave 4.2s ease-in-out infinite;
+}
+
+.animate-otter {
+  animation: otter-wiggle 2.8s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+.animate-pop {
+  animation: pop-plate 0.45s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.animate-notif {
+  animation: notif-drop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle-water::before,
+  .animate-wave,
+  .animate-otter,
+  .animate-pop,
+  .animate-notif {
+    animation: none !important;
+  }
 }

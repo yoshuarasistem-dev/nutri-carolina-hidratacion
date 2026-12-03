@@ -101,10 +101,10 @@ function SocialReelCard({ link }: { link: SocialVideoLink }) {
   const [embedActive, setEmbedActive] = useState(false);
 
   return (
-    <article className="rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-3.5 flex flex-col gap-3 shadow-sm transition hover:-translate-y-1">
-      {/* Header badge + direct app/web opener (like centrodemediacion45ymas) */}
+    <article className="muse-surface rounded-[26px] p-3.5 flex flex-col gap-3 transition hover:-translate-y-1">
+      {/* Header badge + direct app/web opener */}
       <div className="flex items-center justify-between gap-2 px-1">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#9B3653] truncate">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#C24968] truncate">
           <Camera className="w-3.5 h-3.5 shrink-0" />
           <span className="truncate">{link.platformLabel}</span>
         </span>
@@ -112,7 +112,7 @@ function SocialReelCard({ link }: { link: SocialVideoLink }) {
           href={link.openUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#9B3653] bg-[#F4E2EA] hover:bg-[#E8B4D0]/60 px-2.5 py-1 rounded-full shrink-0 transition"
+          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C24968] bg-[#FCEEF1] hover:opacity-85 px-2.5 py-1 rounded-full shrink-0 transition"
         >
           Abrir
           <ArrowUpRight className="w-3 h-3" />
@@ -120,7 +120,7 @@ function SocialReelCard({ link }: { link: SocialVideoLink }) {
       </div>
 
       {/* 9:16 Visual Stage: Editorial Pizarra poster by default; loads lightweight iframe only on click */}
-      <div className="relative w-full aspect-[9/16] rounded-2xl overflow-hidden border border-[#E3D5CA] bg-[#FAF6F0]">
+      <div className="relative w-full aspect-[9/16] rounded-2xl overflow-hidden border border-[#E6DCC8] bg-[#FBF6EC]">
         {!embedActive ? (
           <>
             <SocialCoverPoster link={link} />
@@ -128,7 +128,7 @@ function SocialReelCard({ link }: { link: SocialVideoLink }) {
               <button
                 type="button"
                 onClick={() => setEmbedActive(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#9B3653] text-white text-xs font-bold shadow-lg hover:bg-[#822B44] transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#C24968] text-white text-xs font-bold shadow-lg hover:bg-[#A23652] transition cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 Ver conexión aquí
@@ -163,7 +163,7 @@ function SocialReelCard({ link }: { link: SocialVideoLink }) {
               href={link.openUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-center py-2 px-3 bg-[#9B3653] text-white text-[11px] font-semibold hover:bg-[#822B44]"
+              className="text-center py-2 px-3 bg-[#C24968] text-white text-[11px] font-semibold hover:bg-[#A23652]"
             >
               Si no reproduce dentro del visor, abrir en la app ↗
             </a>
@@ -172,8 +172,8 @@ function SocialReelCard({ link }: { link: SocialVideoLink }) {
       </div>
 
       <div className="px-1 space-y-0.5">
-        <h4 className="font-bold text-sm text-[#242024] leading-snug">{link.title}</h4>
-        <p className="text-xs text-[#6A5E63] line-clamp-2">{link.subtitle}</p>
+        <h4 className="font-bold text-sm text-[#2C3524] leading-snug">{link.title}</h4>
+        <p className="text-xs text-[#59684E] line-clamp-2">{link.subtitle}</p>
       </div>
     </article>
   );
@@ -213,16 +213,16 @@ export function CapsulesView({
   return (
     <div className="space-y-6">
       {/* Header + Admin Studio trigger */}
-      <section className="rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="muse-surface rounded-[28px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-[#9B3653] text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#C24968] text-xs font-bold uppercase tracking-wider">
             <Film className="w-4 h-4" />
             Cápsulas Educativas &amp; Redes Oficiales
           </div>
-          <h2 className="text-2xl font-bold text-[#242024]">
+          <h2 className="text-2xl font-bold text-[#2C3524]">
             Aprende en video sin saturar tu teléfono
           </h2>
-          <p className="text-xs sm:text-sm text-[#6A5E63]">
+          <p className="text-xs sm:text-sm text-[#59684E]">
             Reels conectados directo a Instagram (cero peso extra en la app) y animaciones Pizarra 90s en vivo.
           </p>
         </div>
@@ -230,7 +230,7 @@ export function CapsulesView({
         <button
           type="button"
           onClick={onOpenAdminStudio}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FAF6F0] border border-[#E3D5CA] hover:border-[#9B3653] text-xs font-bold text-[#9B3653] shrink-0 transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FBF6EC] border border-[#E6DCC8] hover:border-[#C24968] text-xs font-bold text-[#C24968] shrink-0 transition cursor-pointer"
         >
           <Sliders className="w-4 h-4" />
           Estudio Admin (Crear / Conectar)
@@ -241,10 +241,10 @@ export function CapsulesView({
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#9B3653]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#C24968]">
               Conexión visual en redes
             </span>
-            <h3 className="text-xl font-bold text-[#242024]">
+            <h3 className="text-xl font-bold text-[#2C3524]">
               Reels de {socialAccounts.instagramHandle || '@nutriologacarolinaa'}
             </h3>
           </div>
@@ -253,7 +253,7 @@ export function CapsulesView({
               href={socialAccounts.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9B3653] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C24968] hover:underline"
             >
               Ver perfil completo en Instagram
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -271,10 +271,10 @@ export function CapsulesView({
       {/* Tier 2: Live Procedural Pizarra 90s Animations (Base + Admin Created) */}
       <section className="space-y-3 pt-2">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#7B9652]">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#56703A]">
             Motor Pizarra Mágica 90s + Nodos
           </span>
-          <h3 className="text-xl font-bold text-[#242024]">
+          <h3 className="text-xl font-bold text-[#2C3524]">
             Animaciones Interactivas en Vivo (0 MB)
           </h3>
         </div>
@@ -291,10 +291,10 @@ export function CapsulesView({
                   key={cat}
                   type="button"
                   onClick={() => setFilterCat(cat)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition ${
                     filterCat === cat
-                      ? 'bg-[#9B3653] text-white border-[#9B3653]'
-                      : 'bg-[#FFFDF9] text-[#6A5E63] border-[#E3D5CA]'
+                      ? 'bg-[#C24968] text-white border-[#C24968]'
+                      : 'bg-[#FFFEFA] text-[#59684E] border-[#E6DCC8]'
                   }`}
                 >
                   {cat}
@@ -311,33 +311,33 @@ export function CapsulesView({
                     key={c.id}
                     type="button"
                     onClick={() => onSelectCapsule(c)}
-                    className={`w-full text-left p-4 rounded-2xl border transition flex items-start justify-between gap-3 cursor-pointer ${
+                    className={`w-full text-left p-4 rounded-[22px] border transition flex items-start justify-between gap-3 cursor-pointer ${
                       selected
-                        ? 'bg-[#F4E2EA]/60 border-[#9B3653]'
-                        : 'bg-[#FFFDF9] border-[#E3D5CA] hover:border-[#9B3653]/50'
+                        ? 'bg-[#FCEEF1] border-[#C24968]'
+                        : 'bg-[#FFFEFA] border-[#E6DCC8] hover:border-[#C24968]/60'
                     }`}
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[11px] font-bold text-[#9B3653] uppercase">
+                        <span className="text-[11px] font-bold text-[#C24968] uppercase">
                           {c.category}
                         </span>
-                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FAF6F0] text-[#6A5E63] border border-[#E3D5CA]">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FBF6EC] text-[#59684E] border border-[#E6DCC8]">
                           {c.theme === 'lcd_neon' ? 'LCD Neón' : 'Editorial 90s'}
                         </span>
                         {isCustom && (
-                          <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-[#EEF5E6] text-[#526B36] font-semibold">
+                          <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-[#EEF3E1] text-[#56703A] font-semibold">
                             <Sparkles className="w-3 h-3" />
                             Admin
                           </span>
                         )}
                       </div>
-                      <h4 className="font-bold text-sm text-[#242024]">{c.title}</h4>
-                      <p className="text-xs text-[#6A5E63]">{c.clinicalTag}</p>
+                      <h4 className="font-bold text-sm text-[#2C3524]">{c.title}</h4>
+                      <p className="text-xs text-[#59684E]">{c.clinicalTag}</p>
                     </div>
                     <PlayCircle
                       className={`w-5 h-5 shrink-0 mt-1 ${
-                        selected ? 'text-[#9B3653]' : 'text-[#8B7D82]'
+                        selected ? 'text-[#C24968]' : 'text-[#59684E]'
                       }`}
                     />
                   </button>
@@ -349,12 +349,12 @@ export function CapsulesView({
       </section>
 
       {/* Tier 3: Official Social Channels Banner */}
-      <section className="rounded-3xl bg-gradient-to-r from-[#F4E2EA]/75 via-[#FAF6F0] to-[#EEF5E6]/75 border border-[#E3D5CA] p-5 space-y-3">
+      <section className="muse-surface-soft rounded-[28px] p-5 space-y-3">
         <div className="space-y-1">
-          <h3 className="text-lg font-bold text-[#242024]">
+          <h3 className="text-lg font-bold text-[#2C3524]">
             Conecta con {socialAccounts.instagramHandle || '@nutriologacarolinaa'} en todas sus redes
           </h3>
-          <p className="text-xs text-[#6A5E63]">
+          <p className="text-xs text-[#59684E]">
             Recetas accesibles, educación en diabetes/RI y hábitos sostenibles sin culpa.
           </p>
         </div>
@@ -365,7 +365,7 @@ export function CapsulesView({
               href={socialAccounts.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#9B3653] text-white text-xs font-semibold hover:bg-[#822B44] transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#C24968] text-white text-xs font-bold hover:bg-[#A23652] transition"
             >
               <Camera className="w-4 h-4" />
               Instagram Oficial
@@ -377,7 +377,7 @@ export function CapsulesView({
               href={socialAccounts.tiktokUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#242024] text-white text-xs font-semibold hover:bg-[#3A343A] transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#2C3524] text-white text-xs font-bold hover:opacity-90 transition"
             >
               TikTok
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -388,7 +388,7 @@ export function CapsulesView({
               href={socialAccounts.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#3DA3B5] text-white text-xs font-semibold hover:opacity-90 transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#3DA3B5] text-white text-xs font-bold hover:opacity-90 transition"
             >
               Facebook
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -399,7 +399,7 @@ export function CapsulesView({
               href={socialAccounts.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#C93B3B] text-white text-xs font-semibold hover:opacity-90 transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#C93B3B] text-white text-xs font-bold hover:opacity-90 transition"
             >
               YouTube
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -410,7 +410,7 @@ export function CapsulesView({
               href={socialAccounts.threadsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#242024] text-white text-xs font-semibold hover:bg-[#3A343A] transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#2C3524] text-white text-xs font-bold hover:opacity-90 transition"
             >
               Threads {socialAccounts.instagramHandle}
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -420,7 +420,7 @@ export function CapsulesView({
             href={`https://wa.me/${socialAccounts.whatsappPhone || '5219982691057'}?text=Hola%2C+quiero+agendar+una+consulta`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#7B9652] text-white text-xs font-semibold hover:bg-[#667E42] transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#56703A] text-white text-xs font-bold hover:opacity-90 transition"
           >
             <MessageCircle className="w-4 h-4" />
             Agenda tu consulta

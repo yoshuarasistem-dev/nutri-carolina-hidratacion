@@ -33,6 +33,36 @@ export interface PatientProfile {
   selectedCityId: string;
 }
 
+export interface GamesProgressState {
+  points: number;
+  platesEvaluated: number;
+  plateStreak: number;
+  bestPlateStreak: number;
+  unlockedBadges: string[];
+  triedFoodIds: number[];
+  semaforoBestScores: Array<{
+    score: number;
+    stars: number;
+    levelLabel: string;
+    dateIso: string;
+  }>;
+  nutriaCompletedDays: number;
+  nutriaMomentIndex: number;
+  nutriaDoneMoments: number[];
+  nutriaTomorrowMoments: number[];
+  nutriaSelectedBreakfast: number | null;
+}
+
+export interface MovementProgressState {
+  totalRoutines: number;
+  activeDaysIso: string[];
+  stepsToday: number;
+  stepsDateIso: string;
+  dailyStepsGoal: number;
+  stepsByWeekday: number[];
+  remindersDemoEnabled: boolean;
+}
+
 export interface PersistedAppState {
   consent: ConsentReceipt | null;
   profile: PatientProfile;
@@ -44,6 +74,37 @@ export interface PersistedAppState {
   remoteFeedUrl: string;
   adminPin: string;
   courseProgress: CourseProgress;
+  gamesProgress: GamesProgressState;
+  movementProgress: MovementProgressState;
+}
+
+export function createInitialGamesProgress(): GamesProgressState {
+  return {
+    points: 0,
+    platesEvaluated: 0,
+    plateStreak: 0,
+    bestPlateStreak: 0,
+    unlockedBadges: [],
+    triedFoodIds: [],
+    semaforoBestScores: [],
+    nutriaCompletedDays: 0,
+    nutriaMomentIndex: 0,
+    nutriaDoneMoments: [],
+    nutriaTomorrowMoments: [],
+    nutriaSelectedBreakfast: null,
+  };
+}
+
+export function createInitialMovementProgress(): MovementProgressState {
+  return {
+    totalRoutines: 0,
+    activeDaysIso: [],
+    stepsToday: 0,
+    stepsDateIso: new Date().toISOString().slice(0, 10),
+    dailyStepsGoal: 8000,
+    stepsByWeekday: [0, 0, 0, 0, 0, 0, 0],
+    remindersDemoEnabled: false,
+  };
 }
 
 export function createInitialAppState(): PersistedAppState {
@@ -63,12 +124,20 @@ export function createInitialAppState(): PersistedAppState {
     remoteFeedUrl: '',
     adminPin: '1342',
     courseProgress: createInitialCourseProgress(),
+    gamesProgress: createInitialGamesProgress(),
+    movementProgress: createInitialMovementProgress(),
   };
 }
 
 function migrateLoadedState(parsed: Partial<PersistedAppState> | null | undefined): PersistedAppState {
   const base = createInitialAppState();
   if (!parsed) return base;
+  const rawStepsWeek = parsed.movementProgress?.stepsByWeekday;
+  const stepsByWeekday =
+    Array.isArray(rawStepsWeek) && rawStepsWeek.length === 7
+      ? rawStepsWeek.map((n) => (Number.isFinite(Number(n)) ? Number(n) : 0))
+      : base.movementProgress.stepsByWeekday;
+
   return {
     consent: parsed.consent ?? null,
     profile: {
@@ -97,6 +166,33 @@ function migrateLoadedState(parsed: Partial<PersistedAppState> | null | undefine
         typeof parsed.courseProgress?.lastLessonId === 'string'
           ? parsed.courseProgress.lastLessonId
           : null,
+    },
+    gamesProgress: {
+      ...base.gamesProgress,
+      ...(parsed.gamesProgress ?? {}),
+      unlockedBadges: Array.isArray(parsed.gamesProgress?.unlockedBadges)
+        ? parsed.gamesProgress.unlockedBadges
+        : [],
+      triedFoodIds: Array.isArray(parsed.gamesProgress?.triedFoodIds)
+        ? parsed.gamesProgress.triedFoodIds
+        : [],
+      semaforoBestScores: Array.isArray(parsed.gamesProgress?.semaforoBestScores)
+        ? parsed.gamesProgress.semaforoBestScores
+        : [],
+      nutriaDoneMoments: Array.isArray(parsed.gamesProgress?.nutriaDoneMoments)
+        ? parsed.gamesProgress.nutriaDoneMoments
+        : [],
+      nutriaTomorrowMoments: Array.isArray(parsed.gamesProgress?.nutriaTomorrowMoments)
+        ? parsed.gamesProgress.nutriaTomorrowMoments
+        : [],
+    },
+    movementProgress: {
+      ...base.movementProgress,
+      ...(parsed.movementProgress ?? {}),
+      activeDaysIso: Array.isArray(parsed.movementProgress?.activeDaysIso)
+        ? parsed.movementProgress.activeDaysIso
+        : [],
+      stepsByWeekday,
     },
   };
 }

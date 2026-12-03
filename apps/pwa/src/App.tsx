@@ -1,14 +1,27 @@
 import { CAPSULE_SCRIPTS, type CapsuleScript } from '@nutri-carolina/video-engine-90s';
-import { BookOpen, Droplets, Film, HeartHandshake, Moon, Search, Sun, X } from 'lucide-react';
+import {
+  BookOpen,
+  Droplets,
+  Film,
+  HeartHandshake,
+  KeyRound,
+  Moon,
+  Search,
+  Sun,
+  Utensils,
+  X,
+} from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminStudioView } from './components/AdminStudioView.tsx';
 import { CapsulesView } from './components/CapsulesView.tsx';
 import { ConsentGateModal } from './components/ConsentGateModal.tsx';
 import { ConsultPrivacyView } from './components/ConsultPrivacyView.tsx';
+import { GamesAndMoveView } from './components/GamesAndMoveView.tsx';
 import { GuidesView, type GuidesSubMode } from './components/GuidesView.tsx';
 import type { CourseViewTarget } from './components/MiniCourseSection.tsx';
 import { TodayHydrationView } from './components/TodayHydrationView.tsx';
 import { searchAppContent, type SearchHit } from './lib/courseGraph.ts';
+import { computeGentleWeekProgress } from './lib/gamification.ts';
 import {
   calculateReferenceGoalMl,
   summarizeHydrationDay,
@@ -32,7 +45,7 @@ import {
 } from './lib/storage.ts';
 import { fetchWeatherContextOnDemand, type WeatherContext } from './lib/weatherClient.ts';
 
-type TabId = 'hoy' | 'capsulas' | 'guias' | 'consulta' | 'admin';
+type TabId = 'hoy' | 'juegos' | 'capsulas' | 'guias' | 'consulta' | 'admin';
 
 function readStoredTheme(): 'light' | 'dark' {
   try {
@@ -188,6 +201,7 @@ export function App() {
   const goalMl = calculateReferenceGoalMl(state.profile.goalMode, state.profile.customGoalMl);
   const todayEvents = getTodayLocalEvents(state.events);
   const todaySummary = summarizeHydrationDay(todayEvents);
+  const weekProgress = computeGentleWeekProgress(state.events, goalMl);
 
   const handleLogDrink = (bev: BeverageDefinition, ml: number) => {
     const next = appendDrinkToState(state, {
@@ -213,29 +227,34 @@ export function App() {
 
   const navItems: Array<{ id: Exclude<TabId, 'admin'>; label: string; icon: typeof Droplets }> = [
     { id: 'hoy', label: 'Hoy', icon: Droplets },
+    { id: 'juegos', label: 'Plato y Juegos', icon: Utensils },
     { id: 'capsulas', label: 'Cápsulas y Redes', icon: Film },
     { id: 'guias', label: 'Guías', icon: BookOpen },
     { id: 'consulta', label: 'Consulta', icon: HeartHandshake },
   ];
 
   return (
-    <div className="min-h-screen pb-24 sm:pb-10">
-      <header className="sticky top-0 z-20 backdrop-blur-md bg-[#FAF6F0]/90 border-b border-[#E3D5CA]">
-        <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="w-8 h-8 rounded-xl shrink-0" />
+    <div className="min-h-screen pb-24 sm:pb-12">
+      <header className="sticky top-0 z-20 backdrop-blur-md border-b shadow-xs muse-topbar">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <img
+              src={`${import.meta.env.BASE_URL}logo-corazon-trigo.png`}
+              alt=""
+              className="w-9 h-9 rounded-xl object-contain bg-[#FBF6EC] p-0.5 border border-[#E6DCC8] shrink-0"
+            />
             <div className="min-w-0">
-              <p className="font-editorial font-bold text-base text-[#242024] leading-none truncate">
+              <p className="font-display font-bold text-sm sm:text-base text-[#2C3524] leading-none truncate">
                 {state.socialAccounts.displayName}
               </p>
-              <p className="text-[11px] font-semibold text-[#9B3653] truncate">
-                {state.socialAccounts.instagramHandle} · Hidratación
+              <p className="text-[11px] font-semibold text-[#C24968] truncate mt-0.5">
+                {state.socialAccounts.instagramHandle} · B.E.B.E.R. &amp; Nutrición
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            <nav className="hidden sm:flex items-center gap-1" aria-label="Navegación principal">
+          <div className="flex items-center gap-1.5 shrink-0">
+            <nav className="hidden md:flex items-center gap-1" aria-label="Navegación principal">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const active = tab === item.id;
@@ -244,13 +263,13 @@ export function App() {
                     key={item.id}
                     type="button"
                     onClick={() => setTab(item.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                       active
-                        ? 'bg-[#9B3653] text-white shadow-sm'
-                        : 'text-[#6A5E63] hover:text-[#242024] hover:bg-[#FFFDF9]'
+                        ? 'bg-[#C24968] text-white shadow-sm'
+                        : 'text-[#59684E] hover:text-[#2C3524] hover:bg-[#EEF3E1]'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
                     {item.label}
                   </button>
                 );
@@ -261,7 +280,7 @@ export function App() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Buscar en la app"
-              className="p-2 rounded-xl bg-[#FFFDF9] border border-[#E3D5CA] text-[#6A5E63] hover:text-[#9B3653] transition cursor-pointer"
+              className="p-2 rounded-full bg-[#FBF6EC] border border-[#E6DCC8] text-[#59684E] hover:text-[#C24968] transition cursor-pointer"
               title="Buscar lección, bebida o cápsula"
             >
               <Search className="w-4 h-4" />
@@ -269,10 +288,25 @@ export function App() {
 
             <button
               type="button"
+              onClick={() => setTab('admin')}
+              aria-label="Abrir Estudio Admin de Carolina"
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                tab === 'admin'
+                  ? 'bg-[#C24968] text-white border-[#C24968] shadow-sm'
+                  : 'bg-[#FBF6EC] border-[#E6DCC8] text-[#59684E] hover:text-[#C24968]'
+              }`}
+              title="Estudio Admin de Carolina (PIN 1342)"
+            >
+              <KeyRound className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden lg:inline">Admin</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setThemeMode((t) => (t === 'light' ? 'dark' : 'light'))}
               aria-label={themeMode === 'light' ? 'Activar modo nocturno' : 'Activar modo claro'}
-              className="p-2 rounded-xl bg-[#FFFDF9] border border-[#E3D5CA] text-[#6A5E63] hover:text-[#9B3653] transition cursor-pointer"
-              title={themeMode === 'light' ? 'Modo nocturno cálido' : 'Modo claro editorial'}
+              className="p-2 rounded-full bg-[#FBF6EC] border border-[#E6DCC8] text-[#59684E] hover:text-[#C24968] transition cursor-pointer"
+              title={themeMode === 'light' ? 'Modo nocturno cálido' : 'Modo claro Muse'}
             >
               {themeMode === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
@@ -287,23 +321,23 @@ export function App() {
           onClick={() => setSearchOpen(false)}
         >
           <div
-            className="w-full max-w-lg rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-4 space-y-3 shadow-2xl"
+            className="w-full max-w-lg muse-surface rounded-[26px] p-4 space-y-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-2 border border-[#E3D5CA] rounded-2xl px-3 py-2 bg-[#FAF6F0]">
-              <Search className="w-4 h-4 text-[#9B3653] shrink-0" />
+            <div className="flex items-center gap-2 border border-[#E6DCC8] rounded-2xl px-3 py-2 bg-[#FBF6EC]">
+              <Search className="w-4 h-4 text-[#C24968] shrink-0" />
               <input
                 autoFocus
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar lección, bebida, orina, café, potasio..."
-                className="w-full bg-transparent text-sm text-[#242024] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#2C3524] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="p-1 text-[#6A5E63] hover:text-[#242024] cursor-pointer"
+                className="p-1 text-[#59684E] hover:text-[#2C3524] cursor-pointer"
                 aria-label="Cerrar buscador"
               >
                 <X className="w-4 h-4" />
@@ -311,27 +345,27 @@ export function App() {
             </div>
 
             {searchQuery.trim().length < 2 ? (
-              <p className="text-xs text-[#6A5E63] px-1">
+              <p className="text-xs text-[#59684E] px-1">
                 Búsqueda 100% local sin internet (ej. «cafe», «orina», «20%», «potasio», «suero»).
               </p>
             ) : searchResults.length === 0 ? (
-              <p className="text-xs text-[#6A5E63] px-1 py-2">
+              <p className="text-xs text-[#59684E] px-1 py-2">
                 No hay coincidencias para «{searchQuery}».
               </p>
             ) : (
-              <ul className="divide-y divide-[#EFE5DC] max-h-80 overflow-y-auto">
+              <ul className="divide-y divide-[#EFE7D6] max-h-80 overflow-y-auto">
                 {searchResults.map((hit) => (
                   <li key={`${hit.kind}-${hit.id}`}>
                     <button
                       type="button"
                       onClick={() => handleOpenSearchHit(hit)}
-                      className="w-full text-left py-2.5 px-2 hover:bg-[#FAF6F0] rounded-xl transition cursor-pointer"
+                      className="w-full text-left py-2.5 px-2 hover:bg-[#EEF3E1] rounded-xl transition cursor-pointer"
                     >
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#9B3653]">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#C24968]">
                         {hit.kind}
                       </span>
-                      <p className="text-sm font-bold text-[#242024]">{hit.title}</p>
-                      <p className="text-xs text-[#6A5E63] line-clamp-1">{hit.snippet}</p>
+                      <p className="text-sm font-bold text-[#2C3524]">{hit.title}</p>
+                      <p className="text-xs text-[#59684E] line-clamp-1">{hit.snippet}</p>
                     </button>
                   </li>
                 ))}
@@ -346,6 +380,7 @@ export function App() {
           <TodayHydrationView
             firstName={state.profile.firstName}
             goalMl={goalMl}
+            allEvents={state.events}
             todayEvents={todayEvents}
             selectedCityId={state.profile.selectedCityId}
             weather={weather}
@@ -362,6 +397,8 @@ export function App() {
               setTab('capsulas');
             }}
             courseProgress={state.courseProgress}
+            gamesProgress={state.gamesProgress}
+            movementProgress={state.movementProgress}
             onOpenCourse={() => {
               setGuidesSubMode('curso');
               setCourseView(state.courseProgress.lastLessonId ?? '01-presentacion');
@@ -370,6 +407,32 @@ export function App() {
               }
               setTab('guias');
             }}
+            onOpenGames={() => setTab('juegos')}
+          />
+        )}
+
+        {tab === 'juegos' && (
+          <GamesAndMoveView
+            firstName={state.profile.firstName}
+            todayMl={todaySummary.totalFluidMl}
+            goalMl={goalMl}
+            activeWeekHydrationDays={weekProgress.activeWeekDays}
+            streakDays={weekProgress.gentleStreakDays}
+            whatsappPhone={state.socialAccounts.whatsappPhone || '5219982691057'}
+            gamesProgress={state.gamesProgress}
+            movementProgress={state.movementProgress}
+            onUpdateGames={(patch) =>
+              commitState({
+                ...state,
+                gamesProgress: { ...state.gamesProgress, ...patch },
+              })
+            }
+            onUpdateMovement={(patch) =>
+              commitState({
+                ...state,
+                movementProgress: { ...state.movementProgress, ...patch },
+              })
+            }
           />
         )}
 
@@ -483,22 +546,24 @@ export function App() {
       {/* Mobile bottom tab bar */}
       <nav
         aria-label="Navegación móvil"
-        className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFFDF9]/95 backdrop-blur-md border-t border-[#E3D5CA] px-2 py-2 grid grid-cols-4 gap-1"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 backdrop-blur-md border-t px-1.5 py-2 grid grid-cols-5 gap-1 shadow-lg muse-bottombar"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
+          const shortLabel =
+            item.id === 'juegos' ? 'Juegos' : item.id === 'capsulas' ? 'Cápsulas' : item.label;
           return (
             <button
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-semibold transition cursor-pointer ${
-                active ? 'text-[#9B3653] bg-[#F4E2EA]/60' : 'text-[#6A5E63]'
+              className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-bold transition cursor-pointer ${
+                active ? 'text-[#C24968] bg-[#FCEEF1]' : 'text-[#59684E]'
               }`}
             >
               <Icon className="w-4 h-4" />
-              <span className="truncate max-w-full px-0.5">{item.label}</span>
+              <span className="truncate max-w-full px-0.5">{shortLabel}</span>
             </button>
           );
         })}

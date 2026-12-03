@@ -299,19 +299,27 @@ export function AdminStudioView({
 
   if (!unlocked) {
     return (
-      <div className="max-w-md mx-auto rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-6 space-y-4 shadow-sm">
-        <div className="flex items-center gap-2 text-[#9B3653] text-xs font-bold uppercase tracking-wider">
-          <KeyRound className="w-4 h-4" />
-          Estudio Admin (@nutriologacarolinaa)
+      <div className="max-w-md mx-auto muse-surface rounded-[28px] p-6 space-y-4">
+        <div className="flex items-center gap-3">
+          <img
+            src={`${import.meta.env.BASE_URL}logo-corazon-trigo.png`}
+            alt=""
+            className="w-11 h-11 rounded-2xl object-contain bg-[#FBF6EC] p-1 border border-[#E6DCC8]"
+          />
+          <div>
+            <div className="flex items-center gap-1.5 text-[#C24968] text-[11px] font-bold uppercase tracking-wider">
+              <KeyRound className="w-3.5 h-3.5" />
+              Apartado Admin de Carolina
+            </div>
+            <h2 className="text-2xl font-bold text-[#2C3524]">Estudio Privado (@nutriologacarolinaa)</h2>
+          </div>
         </div>
-        <h2 className="text-2xl font-bold text-[#242024]">Acceso de Administración</h2>
-        <p className="text-xs text-[#6A5E63] leading-relaxed">
-          Aquí puedes convertir texto en animaciones Pizarra 90s, publicar directo en la app,
-          exportar videos para subir a Instagram y conectar enlaces de Reels.
+        <p className="text-xs text-[#59684E] leading-relaxed">
+          Espacio exclusivo para la nutrióloga: convierte texto en cápsulas Pizarra 90s, conecta tu Instagram/TikTok/WhatsApp y sincroniza tus Reels en la app.
         </p>
 
         <form onSubmit={handleUnlock} className="space-y-3">
-          <label className="block text-xs font-semibold text-[#4A4448] space-y-1">
+          <label className="block text-xs font-semibold text-[#2C3524] space-y-1">
             <span>PIN de Administración</span>
             <input
               type="password"
@@ -319,16 +327,16 @@ export function AdminStudioView({
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
               placeholder="Ingresa tu PIN"
-              className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3.5 py-2.5 text-sm text-[#242024]"
+              className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3.5 py-2.5 text-sm text-[#2C3524]"
             />
           </label>
-          <p className="text-[11px] text-[#8B7D82]">
-            PIN inicial de prueba: <strong>1342</strong> (puedes cambiarlo después).
+          <p className="text-[11px] text-[#59684E]">
+            PIN inicial de prueba: <strong>1342</strong> (puedes cambiarlo dentro del panel).
           </p>
           {pinError && <p className="text-xs text-[#C93B3B] font-semibold">{pinError}</p>}
           <button
             type="submit"
-            className="w-full py-3 rounded-2xl bg-[#9B3653] text-white text-sm font-semibold hover:bg-[#822B44] cursor-pointer"
+            className="w-full py-3 rounded-2xl bg-[#C24968] text-white text-sm font-bold hover:bg-[#A23652] transition cursor-pointer shadow-sm"
           >
             Entrar al Estudio Admin
           </button>
@@ -340,33 +348,42 @@ export function AdminStudioView({
   return (
     <div className="space-y-5">
       {/* Studio header & sub-navigation */}
-      <section className="rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-5 space-y-4">
+      <section className="muse-surface rounded-[28px] p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#9B3653]">
-              Estudio Admin · Local y en Red ($0/mes)
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#C24968]">
+              Apartado Admin de Carolina · $0/mes
             </span>
-            <h2 className="text-2xl font-bold text-[#242024]">
-              Creador de Animaciones &amp; Conexión de Reels
+            <h2 className="text-2xl font-bold text-[#2C3524]">
+              Creador de Animaciones &amp; Conexión de Redes
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={onOpenCapsulesGallery}
-            className="px-3.5 py-2 rounded-xl bg-[#FAF6F0] border border-[#E3D5CA] text-xs font-semibold text-[#242024] hover:border-[#9B3653] cursor-pointer"
-          >
-            Ver Cápsulas y Redes →
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenCapsulesGallery}
+              className="px-3.5 py-2 rounded-2xl bg-[#FBF6EC] border border-[#E6DCC8] text-xs font-bold text-[#2C3524] hover:border-[#C24968] cursor-pointer"
+            >
+              Ver Cápsulas y Redes →
+            </button>
+            <button
+              type="button"
+              onClick={() => setUnlocked(false)}
+              className="px-3.5 py-2 rounded-2xl bg-[#FFFEFA] border border-[#E6DCC8] text-xs font-bold text-[#59684E] hover:text-[#C24968] cursor-pointer"
+            >
+              Bloquear Admin
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setStudioTab('texto')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold border cursor-pointer transition ${
               studioTab === 'texto'
-                ? 'bg-[#9B3653] text-white border-[#9B3653]'
-                : 'bg-[#FAF6F0] text-[#4A4448] border-[#E3D5CA]'
+                ? 'bg-[#C24968] text-white border-[#C24968]'
+                : 'bg-[#FBF6EC] text-[#59684E] border-[#E6DCC8]'
             }`}
           >
             <Wand2 className="w-3.5 h-3.5" />
@@ -375,10 +392,10 @@ export function AdminStudioView({
           <button
             type="button"
             onClick={() => setStudioTab('redes')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold border cursor-pointer transition ${
               studioTab === 'redes'
-                ? 'bg-[#9B3653] text-white border-[#9B3653]'
-                : 'bg-[#FAF6F0] text-[#4A4448] border-[#E3D5CA]'
+                ? 'bg-[#C24968] text-white border-[#C24968]'
+                : 'bg-[#FBF6EC] text-[#59684E] border-[#E6DCC8]'
             }`}
           >
             <Camera className="w-3.5 h-3.5" />
@@ -387,20 +404,20 @@ export function AdminStudioView({
           <button
             type="button"
             onClick={() => setStudioTab('red_sync')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold border cursor-pointer transition ${
               studioTab === 'red_sync'
-                ? 'bg-[#9B3653] text-white border-[#9B3653]'
-                : 'bg-[#FAF6F0] text-[#4A4448] border-[#E3D5CA]'
+                ? 'bg-[#C24968] text-white border-[#C24968]'
+                : 'bg-[#FBF6EC] text-[#59684E] border-[#E6DCC8]'
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
-            3. Red JSON y Respaldo
+            3. Red JSON y PIN
           </button>
         </div>
 
         {statusMsg && (
-          <div className="rounded-2xl bg-[#F5F8F2] border border-[#D8E2CE] p-3 text-xs text-[#3C5524] flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#7B9652]" />
+          <div className="rounded-2xl bg-[#EEF3E1] border border-[#B9CBA0] p-3 text-xs text-[#2C3524] flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#56703A]" />
             <span>{statusMsg}</span>
           </div>
         )}
@@ -409,45 +426,45 @@ export function AdminStudioView({
       {/* SUB-TAB 1: Text to Animation */}
       {studioTab === 'texto' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div className="lg:col-span-6 rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-5 space-y-4">
-            <h3 className="text-lg font-bold text-[#242024]">Convierte tu guion en animación</h3>
+          <div className="lg:col-span-6 muse-surface rounded-[26px] p-5 space-y-4">
+            <h3 className="text-lg font-bold text-[#2C3524]">Convierte tu guion en animación</h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>Título de la cápsula</span>
                 <input
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 />
               </label>
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>Categoría</span>
                 <input
                   type="text"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 />
               </label>
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>Estilo visual</span>
                 <select
                   value={theme}
                   onChange={(e) => setTheme(e.target.value as ThemeMode)}
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 >
                   <option value="editorial_carolina">Pizarra 90s Clara (Editorial)</option>
                   <option value="lcd_neon">Tablet LCD Oscura Neón</option>
                 </select>
               </label>
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>Ilustración de nodos</span>
                 <select
                   value={artwork}
                   onChange={(e) => setArtwork(e.target.value as ArtworkId)}
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 >
                   {ARTWORK_OPTIONS.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -458,34 +475,34 @@ export function AdminStudioView({
               </label>
             </div>
 
-            <label className="block text-xs text-[#4A4448] space-y-1">
+            <label className="block text-xs text-[#59684E] font-medium space-y-1">
               <span>Texto libre (separa cada escena con una línea en blanco)</span>
               <textarea
                 rows={5}
                 value={rawText}
                 onChange={(e) => setRawText(e.target.value)}
-                className="w-full rounded-2xl bg-[#FAF6F0] border border-[#DFD1C6] p-3 text-sm leading-relaxed"
+                className="w-full rounded-2xl bg-[#FBF6EC] border border-[#E6DCC8] p-3 text-sm text-[#2C3524] leading-relaxed"
               />
             </label>
 
             <button
               type="button"
               onClick={handleGenerateFromText}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-[#242024] text-white text-xs font-semibold hover:bg-[#3A343A] cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-[#2C3524] text-white text-xs font-bold hover:opacity-90 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-[#E8B4D0]" />
               Generar escenas animadas desde texto
             </button>
 
             {/* Quick scene editor */}
-            <div className="space-y-2 pt-2 border-t border-[#EFE5DC]">
-              <p className="text-xs font-semibold text-[#6A5E63]">
+            <div className="space-y-2 pt-2 border-t border-[#E6DCC8]">
+              <p className="text-xs font-semibold text-[#59684E]">
                 Ajuste rápido por escena ({draft.scenes.length} escenas):
               </p>
               {draft.scenes.map((sc, idx) => (
-                <div key={sc.id} className="rounded-2xl bg-[#FAF6F0] border border-[#E3D5CA] p-3 space-y-2">
+                <div key={sc.id} className="rounded-2xl bg-[#FBF6EC] border border-[#E6DCC8] p-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold text-[#9B3653]">Escena {idx + 1}</span>
+                    <span className="text-[11px] font-bold text-[#C24968]">Escena {idx + 1}</span>
                     {idx < draft.scenes.length - 1 && (
                       <select
                         value={sc.transitionOut}
@@ -494,7 +511,7 @@ export function AdminStudioView({
                             transitionOut: e.target.value as TransitionMode,
                           })
                         }
-                        className="rounded-lg bg-white border border-[#DFD1C6] px-2 py-1 text-[11px]"
+                        className="rounded-lg bg-[#FFFEFA] border border-[#E6DCC8] px-2 py-1 text-[11px] text-[#2C3524]"
                       >
                         <option value="magnetic_wipe_lr">Barra magnética →</option>
                         <option value="magnetic_wipe_rl">Barra magnética ←</option>
@@ -506,14 +523,14 @@ export function AdminStudioView({
                     type="text"
                     value={sc.headline}
                     onChange={(e) => handleSceneChange(idx, { headline: e.target.value })}
-                    className="w-full rounded-lg bg-white border border-[#DFD1C6] px-2.5 py-1.5 text-xs font-semibold"
+                    className="w-full rounded-lg bg-[#FFFEFA] border border-[#E6DCC8] px-2.5 py-1.5 text-xs font-semibold text-[#2C3524]"
                     placeholder="Titular breve"
                   />
                   <input
                     type="text"
                     value={sc.subtitle}
                     onChange={(e) => handleSceneChange(idx, { subtitle: e.target.value })}
-                    className="w-full rounded-lg bg-white border border-[#DFD1C6] px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-lg bg-[#FFFEFA] border border-[#E6DCC8] px-2.5 py-1.5 text-xs text-[#2C3524]"
                     placeholder="Subtítulo educativo"
                   />
                 </div>
@@ -525,7 +542,7 @@ export function AdminStudioView({
               <button
                 type="button"
                 onClick={handlePublishToApp}
-                className="w-full py-3 px-4 rounded-2xl bg-[#9B3653] text-white text-xs font-bold hover:bg-[#822B44] cursor-pointer"
+                className="w-full py-3 px-4 rounded-2xl bg-[#C24968] text-white text-xs font-bold hover:bg-[#A23652] cursor-pointer shadow-sm"
               >
                 Publicar directo en la App
               </button>
@@ -535,7 +552,7 @@ export function AdminStudioView({
                   type="button"
                   disabled={recordingPct !== null}
                   onClick={handleRecordForReels}
-                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-[#7B9652] text-white text-xs font-semibold hover:bg-[#667E42] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-[#56703A] text-white text-xs font-bold hover:opacity-90 disabled:opacity-60 cursor-pointer"
                 >
                   <Video className="w-4 h-4" />
                   {recordingPct !== null
@@ -545,23 +562,23 @@ export function AdminStudioView({
                 <button
                   type="button"
                   onClick={handleDownloadJsonScript}
-                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-[#FAF6F0] border border-[#E3D5CA] text-xs font-semibold text-[#242024] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-[#FBF6EC] border border-[#E6DCC8] text-xs font-bold text-[#2C3524] cursor-pointer"
                 >
-                  <FileJson className="w-4 h-4 text-[#9B3653]" />
+                  <FileJson className="w-4 h-4 text-[#C24968]" />
                   Guion .json (Render Pro)
                 </button>
               </div>
 
               {recordedBlob && (
-                <div className="rounded-2xl bg-[#EEF5E6] border border-[#C6DAB2] p-3 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#3C5524]">
+                <div className="rounded-2xl bg-[#EEF3E1] border border-[#B9CBA0] p-3 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-[#2C3524]">
                     Video listo para Instagram / TikTok
                   </span>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={handleShareRecorded}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#7B9652] text-white text-xs font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#56703A] text-white text-xs font-bold cursor-pointer"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                       Compartir / Guardar
@@ -569,7 +586,7 @@ export function AdminStudioView({
                     <a
                       href={recordedBlob.url}
                       download={recordedBlob.fileName}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-[#C6DAB2] text-xs font-semibold text-[#242024]"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FFFEFA] border border-[#B9CBA0] text-xs font-bold text-[#2C3524]"
                     >
                       <Download className="w-3.5 h-3.5" />
                       Descargar
@@ -584,18 +601,18 @@ export function AdminStudioView({
             <Pizarra90sPlayer script={{ ...draft, theme }} />
 
             {customCapsules.length > 0 && (
-              <div className="rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-4 space-y-2.5">
-                <h4 className="text-sm font-bold text-[#242024]">
+              <div className="muse-surface rounded-[24px] p-4 space-y-2.5">
+                <h4 className="text-sm font-bold text-[#2C3524]">
                   Cápsulas publicadas por Admin ({customCapsules.length})
                 </h4>
-                <ul className="divide-y divide-[#EFE5DC]">
+                <ul className="divide-y divide-[#EFE7D6]">
                   {customCapsules.map((c) => (
                     <li key={c.id} className="py-2 flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-[#242024] truncate">{c.title}</span>
+                      <span className="font-semibold text-[#2C3524] truncate">{c.title}</span>
                       <button
                         type="button"
                         onClick={() => onDeleteCustomCapsule(c.id)}
-                        className="p-1.5 text-[#8B7D82] hover:text-[#C93B3B] cursor-pointer"
+                        className="p-1.5 text-[#59684E] hover:text-[#C93B3B] cursor-pointer"
                         title="Eliminar cápsula personalizada"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -638,99 +655,99 @@ export function AdminStudioView({
                 setAcctMsg(err instanceof Error ? err.message : 'Verifica las URLs ingresadas.');
               }
             }}
-            className="rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-5 space-y-4"
+            className="muse-surface rounded-[26px] p-5 space-y-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#9B3653]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#C24968]">
                   Cuentas oficiales de la Nutrióloga
                 </span>
-                <h3 className="text-lg font-bold text-[#242024]">
+                <h3 className="text-lg font-bold text-[#2C3524]">
                   Conectar tu Instagram y demás redes
                 </h3>
-                <p className="text-xs text-[#6A5E63]">
+                <p className="text-xs text-[#59684E]">
                   Escribe tu <code>@usuario</code> o pega el enlace de cada red (deja en blanco las que no uses).
                 </p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>Nombre visible</span>
                 <input
                   type="text"
                   value={acctName}
                   onChange={(e) => setAcctName(e.target.value)}
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 />
               </label>
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>Instagram (@usuario o enlace)</span>
                 <input
                   type="text"
                   value={acctIg}
                   onChange={(e) => setAcctIg(e.target.value)}
                   placeholder="@nutriologacarolinaa"
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 />
               </label>
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>TikTok (@usuario o enlace)</span>
                 <input
                   type="text"
                   value={acctTiktok}
                   onChange={(e) => setAcctTiktok(e.target.value)}
                   placeholder="@tu_usuario (opcional)"
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 />
               </label>
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>Facebook (página o enlace)</span>
                 <input
                   type="text"
                   value={acctFb}
                   onChange={(e) => setAcctFb(e.target.value)}
                   placeholder="https://facebook.com/... (opcional)"
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 />
               </label>
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>YouTube (@canal o enlace)</span>
                 <input
                   type="text"
                   value={acctYt}
                   onChange={(e) => setAcctYt(e.target.value)}
                   placeholder="@canal (opcional)"
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 />
               </label>
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>Threads (@usuario o enlace)</span>
                 <input
                   type="text"
                   value={acctThreads}
                   onChange={(e) => setAcctThreads(e.target.value)}
                   placeholder="@nutriologacarolinaa"
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 />
               </label>
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>WhatsApp Consulta (con lada, ej. 521...)</span>
                 <input
                   type="text"
                   value={acctWa}
                   onChange={(e) => setAcctWa(e.target.value)}
                   placeholder="5219982691057"
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
                 />
               </label>
             </div>
 
-            {acctMsg && <p className="text-xs font-semibold text-[#526B36]">{acctMsg}</p>}
+            {acctMsg && <p className="text-xs font-semibold text-[#56703A]">{acctMsg}</p>}
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 py-2.5 px-5 rounded-2xl bg-[#7B9652] text-white text-xs font-bold hover:bg-[#667E42] cursor-pointer"
+              className="inline-flex items-center gap-2 py-2.5 px-5 rounded-2xl bg-[#56703A] text-white text-xs font-bold hover:opacity-90 cursor-pointer"
             >
               Guardar y conectar mis redes
             </button>
@@ -740,15 +757,15 @@ export function AdminStudioView({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <form
             onSubmit={handleConnectSocialUrl}
-            className="lg:col-span-6 rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-5 space-y-3.5"
+            className="lg:col-span-6 muse-surface rounded-[26px] p-5 space-y-3.5"
           >
-            <div className="flex items-center gap-2 text-[#9B3653] text-xs font-bold uppercase">
+            <div className="flex items-center gap-2 text-[#C24968] text-xs font-bold uppercase">
               <Link2 className="w-4 h-4" />
               Instagram guarda el video · La app conecta visualmente
             </div>
-            <h3 className="text-lg font-bold text-[#242024]">Conectar nuevo Reel o Video</h3>
+            <h3 className="text-lg font-bold text-[#2C3524]">Conectar nuevo Reel o Video</h3>
 
-            <label className="block text-xs text-[#4A4448] space-y-1">
+            <label className="block text-xs text-[#59684E] font-medium space-y-1">
               <span>Enlace de Instagram Reel, TikTok, Facebook o YouTube</span>
               <input
                 type="url"
@@ -756,50 +773,50 @@ export function AdminStudioView({
                 value={socialUrl}
                 onChange={(e) => setSocialUrl(e.target.value)}
                 placeholder="https://www.instagram.com/reel/..."
-                className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
               />
             </label>
 
-            <label className="block text-xs text-[#4A4448] space-y-1">
+            <label className="block text-xs text-[#59684E] font-medium space-y-1">
               <span>Título visible en la tarjeta</span>
               <input
                 type="text"
                 value={socialTitle}
                 onChange={(e) => setSocialTitle(e.target.value)}
                 placeholder="Ej. Ideas prácticas de hidratación en oficina"
-                className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
               />
             </label>
 
-            <label className="block text-xs text-[#4A4448] space-y-1">
+            <label className="block text-xs text-[#59684E] font-medium space-y-1">
               <span>Descripción corta</span>
               <input
                 type="text"
                 value={socialSubtitle}
                 onChange={(e) => setSocialSubtitle(e.target.value)}
                 placeholder="Resumen breve sin culpa para tus pacientes"
-                className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
               />
             </label>
 
             <div className="grid grid-cols-2 gap-3">
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>Portada visual 90s</span>
                 <select
                   value={socialTheme}
                   onChange={(e) => setSocialTheme(e.target.value as ThemeMode)}
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-2.5 py-2 text-xs"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-2.5 py-2 text-xs text-[#2C3524]"
                 >
                   <option value="editorial_carolina">Editorial 90s</option>
                   <option value="lcd_neon">LCD Neón</option>
                 </select>
               </label>
-              <label className="text-xs text-[#4A4448] space-y-1">
+              <label className="text-xs text-[#59684E] font-medium space-y-1">
                 <span>Ilustración</span>
                 <select
                   value={socialArtwork}
                   onChange={(e) => setSocialArtwork(e.target.value as ArtworkId)}
-                  className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-2.5 py-2 text-xs"
+                  className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-2.5 py-2 text-xs text-[#2C3524]"
                 >
                   {ARTWORK_OPTIONS.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -814,30 +831,30 @@ export function AdminStudioView({
 
             <button
               type="submit"
-              className="w-full py-3 px-4 rounded-2xl bg-[#9B3653] text-white text-xs font-bold hover:bg-[#822B44] cursor-pointer"
+              className="w-full py-3 px-4 rounded-2xl bg-[#C24968] text-white text-xs font-bold hover:bg-[#A23652] cursor-pointer shadow-sm"
             >
               Conectar Reel a la App
             </button>
           </form>
 
-          <div className="lg:col-span-6 rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-5 space-y-3">
-            <h3 className="text-base font-bold text-[#242024]">
+          <div className="lg:col-span-6 muse-surface rounded-[26px] p-5 space-y-3">
+            <h3 className="text-base font-bold text-[#2C3524]">
               Reels conectados actualmente ({socialLinks.length})
             </h3>
-            <ul className="divide-y divide-[#EFE5DC]">
+            <ul className="divide-y divide-[#EFE7D6]">
               {socialLinks.map((link) => (
                 <li key={link.id} className="py-3 flex items-start justify-between gap-3">
                   <div className="space-y-0.5 min-w-0">
-                    <span className="text-[11px] font-bold text-[#9B3653]">
+                    <span className="text-[11px] font-bold text-[#C24968]">
                       {link.platformLabel}
                     </span>
-                    <p className="text-sm font-semibold text-[#242024] truncate">{link.title}</p>
-                    <p className="text-[11px] text-[#6A5E63] truncate">{link.openUrl}</p>
+                    <p className="text-sm font-semibold text-[#2C3524] truncate">{link.title}</p>
+                    <p className="text-[11px] text-[#59684E] truncate">{link.openUrl}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => onDeleteSocialLink(link.id)}
-                    className="p-2 text-[#8B7D82] hover:text-[#C93B3B] shrink-0 cursor-pointer"
+                    className="p-2 text-[#59684E] hover:text-[#C93B3B] shrink-0 cursor-pointer"
                     title="Quitar enlace"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -853,24 +870,24 @@ export function AdminStudioView({
       {/* SUB-TAB 3: Network JSON Sync & Backup */}
       {studioTab === 'red_sync' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <section className="rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-5 space-y-3.5">
-            <h3 className="text-lg font-bold text-[#242024]">
+          <section className="muse-surface rounded-[26px] p-5 space-y-3.5">
+            <h3 className="text-lg font-bold text-[#2C3524]">
               Sincronización en Red ($0/mes vía JSON)
             </h3>
-            <p className="text-xs text-[#6A5E63] leading-relaxed">
+            <p className="text-xs text-[#59684E] leading-relaxed">
               Exporta tu archivo <code>feed_carolina.json</code>, súbelo gratis a GitHub Pages o
               Cloudflare Pages, y pega aquí la URL pública para que tus nuevas animaciones y Reels
               lleguen automáticamente al teléfono de tus pacientes.
             </p>
 
-            <label className="block text-xs text-[#4A4448] space-y-1">
+            <label className="block text-xs text-[#59684E] font-medium space-y-1">
               <span>URL del Feed JSON remoto</span>
               <input
                 type="url"
                 value={feedUrlDraft}
                 onChange={(e) => setFeedUrlDraft(e.target.value)}
                 placeholder="https://tudominio.pages.dev/feed_carolina.json"
-                className="w-full rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                className="w-full rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
               />
             </label>
 
@@ -894,24 +911,24 @@ export function AdminStudioView({
                     );
                   }
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#9B3653] text-white text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#C24968] text-white text-xs font-bold hover:bg-[#A23652] cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 Guardar y sincronizar ahora
               </button>
             </div>
 
-            <div className="pt-2 border-t border-[#EFE5DC] flex flex-wrap gap-2">
+            <div className="pt-2 border-t border-[#E6DCC8] flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={handleExportFeedBundle}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FAF6F0] border border-[#E3D5CA] text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] text-xs font-bold text-[#2C3524] cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 text-[#9B3653]" />
+                <Download className="w-3.5 h-3.5 text-[#C24968]" />
                 Exportar feed_carolina.json
               </button>
-              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FAF6F0] border border-[#E3D5CA] text-xs font-semibold cursor-pointer">
-                <Upload className="w-3.5 h-3.5 text-[#7B9652]" />
+              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] text-xs font-bold text-[#2C3524] cursor-pointer">
+                <Upload className="w-3.5 h-3.5 text-[#56703A]" />
                 Importar JSON
                 <input
                   type="file"
@@ -922,12 +939,12 @@ export function AdminStudioView({
               </label>
             </div>
 
-            {syncMessage && <p className="text-xs font-semibold text-[#526B36]">{syncMessage}</p>}
+            {syncMessage && <p className="text-xs font-semibold text-[#56703A]">{syncMessage}</p>}
           </section>
 
-          <section className="rounded-3xl bg-[#FFFDF9] border border-[#E3D5CA] p-5 space-y-3.5">
-            <h3 className="text-lg font-bold text-[#242024]">Seguridad del Estudio Admin</h3>
-            <p className="text-xs text-[#6A5E63]">
+          <section className="muse-surface rounded-[26px] p-5 space-y-3.5">
+            <h3 className="text-lg font-bold text-[#2C3524]">Seguridad del Estudio Admin</h3>
+            <p className="text-xs text-[#59684E]">
               Cambia el PIN inicial (<code>1342</code>) por tu propio código de 4 a 8 dígitos.
             </p>
             <div className="flex gap-2">
@@ -938,7 +955,7 @@ export function AdminStudioView({
                 value={newPinDraft}
                 onChange={(e) => setNewPinDraft(e.target.value)}
                 placeholder="Nuevo PIN (mín. 4 dígitos)"
-                className="flex-1 rounded-xl bg-[#FAF6F0] border border-[#DFD1C6] px-3 py-2 text-sm"
+                className="flex-1 rounded-xl bg-[#FBF6EC] border border-[#E6DCC8] px-3 py-2 text-sm text-[#2C3524]"
               />
               <button
                 type="button"
@@ -952,7 +969,7 @@ export function AdminStudioView({
                   setNewPinDraft('');
                   setSyncMessage('PIN de Administración actualizado.');
                 }}
-                className="px-4 py-2 rounded-xl bg-[#242024] text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#2C3524] text-white text-xs font-bold cursor-pointer"
               >
                 Guardar PIN
               </button>

@@ -263,3 +263,110 @@ test('PWA uses relative asset paths compatible with GitHub Pages subpaths', () =
   assert.equal(manifest.start_url, '.');
   assert.equal(manifest.scope, '.');
 });
+
+import {
+  computeGentleWeekProgress,
+} from '../src/lib/gamification.ts';
+import {
+  METAMORFOSIS_WEEK_ROUTINES,
+  NUTRIA_BREAKFASTS,
+  NUTRIA_MOMENTS,
+  SEMAFORO_FOODS,
+} from '../src/lib/gamesData.ts';
+import {
+  evaluatePlate,
+  getPlateLevel,
+  SMAE_CATEGORIES,
+  SMAE_FOODS,
+} from '../src/lib/smaePlateData.ts';
+
+test('SMAE 5a ed. catalog includes >=60 foods with valid portions and macros', () => {
+  assert.ok(SMAE_FOODS.length >= 60);
+  for (const f of SMAE_FOODS) {
+    assert.ok(f.name.length > 0);
+    assert.ok(f.portion.length > 0);
+    assert.ok(f.kcal >= 25);
+  }
+});
+
+test('evaluatePlate detects iron + vitamin C synergy and awards 5 stars for complete plate', () => {
+  const espinacas = SMAE_FOODS.find((f) => f.imgKey === 'espinacas');
+  const brocoli = SMAE_FOODS.find((f) => f.imgKey === 'brocoli');
+  const bistec = SMAE_FOODS.find((f) => f.imgKey === 'carne');
+  const frijoles = SMAE_FOODS.find((f) => f.imgKey === 'frijoles');
+  const tortilla = SMAE_FOODS.find((f) => f.imgKey === 'tortilla-maiz');
+  const aguacate = SMAE_FOODS.find((f) => f.imgKey === 'aguacate');
+  const naranja = SMAE_FOODS.find((f) => f.imgKey === 'naranja');
+  assert.ok(espinacas && brocoli && bistec && frijoles && tortilla && aguacate && naranja);
+
+  const res = evaluatePlate(
+    [espinacas, brocoli, bistec, frijoles, tortilla, aguacate, naranja],
+    'libre',
+    'Tacos completos de bistec',
+    0,
+    [],
+    10,
+  );
+  assert.equal(res.score, 5);
+  assert.equal(res.ironVitCSynergy, true);
+  assert.ok(res.unlockedBadgeIds.includes('combo'));
+  assert.ok(res.unlockedBadgeIds.includes('cinco'));
+  assert.equal(getPlateLevel(150).current.name, 'Brote');
+});
+
+test('Semaforo, Nutria and Metamorfosis datasets obey non-guilt and 11-moment contracts', () => {
+  assert.ok(SEMAFORO_FOODS.length >= 35);
+  assert.equal(NUTRIA_MOMENTS.length, 11);
+  assert.equal(METAMORFOSIS_WEEK_ROUTINES.length, 5);
+  for (const tip of SEMAFORO_FOODS) {
+    assert.doesNotMatch(tip.tip, /\b(fallaste|culpable|báscula)\b/i);
+  }
+});
+
+test('computeGentleWeekProgress preserves kindness streak across 1 rest day', () => {
+  const dayMs = 24 * 60 * 60 * 1000;
+  const now = new Date('2026-12-02T15:00:00Z').getTime();
+  const evToday = createHydrationAppendEvent({
+    id: 'h1',
+    opId: 'op-h1',
+    timestampUtc: new Date(now).toISOString(),
+    beverageId: 'agua_natural',
+    label: 'Agua natural',
+    volumeMl: 500,
+  });
+  const evTwoDaysAgo = createHydrationAppendEvent({
+    id: 'h2',
+    opId: 'op-h2',
+    timestampUtc: new Date(now - 2 * dayMs).toISOString(),
+    beverageId: 'agua_natural',
+    label: 'Agua natural',
+    volumeMl: 500,
+  });
+  const week = computeGentleWeekProgress([evToday, evTwoDaysAgo], 2200, now);
+  assert.equal(week.gentleStreakDays, 2);
+  assert.equal(week.weekSlots.length, 7);
+});
+
+test('every food imgKey has a valid bundled offline JPEG photo and zero external image CDNs are used in src', () => {
+  const foodsDir = path.resolve(__dirname, '..', 'public', 'foods');
+  const keys = new Set([
+    ...SMAE_FOODS.map((f) => f.imgKey),
+    ...SMAE_CATEGORIES.map((c) => c.sampleKey),
+    ...SEMAFORO_FOODS.map((s) => s.imgKey),
+    ...NUTRIA_BREAKFASTS.map((b) => b.imgKey),
+  ]);
+  for (const key of keys) {
+    const filePath = path.join(foodsDir, `${key}.jpg`);
+    assert.ok(fs.existsSync(filePath), `Missing local food photo: ${key}.jpg`);
+    const buf = fs.readFileSync(filePath);
+    assert.ok(buf.length > 1500, `Food photo too small: ${key}.jpg (${buf.length} B)`);
+    assert.equal(buf[0], 0xff, `Invalid JPEG header in ${key}.jpg`);
+    assert.equal(buf[1], 0xd8, `Invalid JPEG header in ${key}.jpg`);
+  }
+
+  const foodArtSrc = fs.readFileSync(
+    path.resolve(__dirname, '..', 'src', 'components', 'FoodArtSvg.tsx'),
+    'utf8',
+  );
+  assert.doesNotMatch(foodArtSrc, /live\.staticflickr\.com|wikimedia\.org|unsplash\.com/i);
+});

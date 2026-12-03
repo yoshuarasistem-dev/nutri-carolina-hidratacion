@@ -36,23 +36,30 @@ export function ConsentGateModal({ onAccept }: Props) {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-xl bg-[#FFFDF9] border border-[#E3D5CA] rounded-3xl shadow-[0_20px_60px_-20px_rgba(155,54,83,0.16)] p-6 sm:p-8 space-y-6">
+      <div className="w-full max-w-xl muse-surface rounded-[28px] p-6 sm:p-8 space-y-6">
         <div className="flex items-start justify-between gap-4">
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F4E2EA] text-[#9B3653]">
-              <Sparkles className="w-3.5 h-3.5" />
-              @nutriologacarolinaa · Cd. 1342535
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#242024] leading-tight">
-              Hidratación Consciente y sin culpa
+          <div className="space-y-2">
+            <div className="flex items-center gap-2.5">
+              <img
+                src={`${import.meta.env.BASE_URL}logo-corazon-trigo.png`}
+                alt="Logo Nutrióloga Carolina Abarca"
+                className="w-11 h-11 rounded-2xl object-contain bg-[#FFFEFA] p-1 border border-[#E6DCC8] shadow-sm"
+              />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FCEEF1] text-[#A23652] border border-[#F2C9D2]">
+                <Sparkles className="w-3.5 h-3.5" />
+                @nutriologacarolinaa · Céd. 1342535
+              </span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#2C3524] leading-tight">
+              Hidratación y Nutrición <span className="text-[#C24968]">sin culpa</span>
             </h1>
-            <p className="text-sm text-[#6A5E63]">
-              Acompañamiento educativo con enfoque <strong>No Peso-Centrista</strong> y educación en Diabetes / RI.
+            <p className="text-sm text-[#59684E]">
+              Acompañamiento educativo con enfoque <strong>No Peso-Centrista</strong>, educación en Diabetes / RI y juegos prácticos.
             </p>
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[#FAF6F0] border border-[#EAE0D7] p-4 space-y-3">
+        <div className="rounded-[20px] muse-surface-soft p-4 space-y-3">
           <div>
             <label htmlFor="patient-name" className="block text-xs font-semibold uppercase tracking-wide text-[#6A5E63] mb-1">
               ¿Cómo prefieres que te llamemos? (opcional)

@@ -15,3 +15,10 @@ workers/weather-geohash5/.wrangler/
 output_videos/*.mp4
 output_videos/qc_frames/
 output_apk/*.apk
+
+# Local reference dumps shared by Carolina (not deployed raw)
+Arma tu plato saludable (1).html
+Metamorfosis.html
+juegos-github/
+juegos-github.zip
+WhatsApp*

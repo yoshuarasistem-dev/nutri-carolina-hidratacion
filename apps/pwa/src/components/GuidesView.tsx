@@ -75,10 +75,10 @@ export function GuidesView({
         <button
           type="button"
           onClick={() => onChangeSubMode('curso')}
-          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold border transition cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border transition cursor-pointer ${
             subMode === 'curso'
-              ? 'bg-[#9B3653] text-white border-[#9B3653]'
-              : 'bg-[#FFFDF9] text-[#4A4448] border-[#E3D5CA]'
+              ? 'bg-[#C24968] text-white border-[#C24968] shadow-sm'
+              : 'bg-[#FFFEFA] text-[#2C3524] border-[#E6DCC8]'
           }`}
         >
           <BookOpen className="w-3.5 h-3.5" />
@@ -87,10 +87,10 @@ export function GuidesView({
         <button
           type="button"
           onClick={() => onChangeSubMode('herramientas')}
-          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold border transition cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border transition cursor-pointer ${
             subMode === 'herramientas'
-              ? 'bg-[#9B3653] text-white border-[#9B3653]'
-              : 'bg-[#FFFDF9] text-[#4A4448] border-[#E3D5CA]'
+              ? 'bg-[#C24968] text-white border-[#C24968] shadow-sm'
+              : 'bg-[#FFFEFA] text-[#2C3524] border-[#E6DCC8]'
           }`}
         >
           <Compass className="w-3.5 h-3.5" />
