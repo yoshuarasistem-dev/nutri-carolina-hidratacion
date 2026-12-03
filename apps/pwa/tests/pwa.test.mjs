@@ -259,7 +259,7 @@ test('PWA uses relative asset paths compatible with GitHub Pages subpaths', () =
   );
   assert.match(viteCfg, /base:\s*['"]\.\/['"]/);
   assert.match(html, /href="\.\/manifest\.webmanifest"/);
-  assert.match(html, /href="\.\/icon\.svg"/);
+  assert.match(html, /href="\.\/logo-corazon-trigo\.png"/);
   assert.equal(manifest.start_url, '.');
   assert.equal(manifest.scope, '.');
 });
