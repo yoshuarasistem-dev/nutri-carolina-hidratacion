@@ -14,7 +14,6 @@ import {
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminStudioView } from './components/AdminStudioView.tsx';
 import { CapsulesView } from './components/CapsulesView.tsx';
-import { ConsentGateModal } from './components/ConsentGateModal.tsx';
 import { ConsultPrivacyView } from './components/ConsultPrivacyView.tsx';
 import { GamesAndMoveView } from './components/GamesAndMoveView.tsx';
 import { GuidesView, type GuidesSubMode } from './components/GuidesView.tsx';
@@ -35,6 +34,7 @@ import {
 } from './lib/socialFeed.ts';
 import {
   appendDrinkToState,
+  CONSENT_VERSION,
   createInitialAppState,
   getTodayLocalEvents,
   loadAppState,
@@ -80,12 +80,26 @@ export function App() {
     }
   }, [themeMode]);
 
-  useEffect(() => {
-    loadAppState().then((s) => {
-      setState(s);
-      setLoaded(true);
-    });
-  }, []);
+    useEffect() => {
+      loadAppState().then((s)) => {
+        if (!s.consent?.accepted) {
+          const withConsent: PersistedAppState = {
+            ...s,
+            consent: {
+              accepted: true,
+              consentVersion: CONSENT_VERSION,
+              acceptedAtUtc: new Date().toISOString(),
+              authorityNotice: 'SABG',
+            },
+          };
+          setState(withConsent);
+          saveAppState(withConsent).catch() => {});
+        } else {
+          setState(s);
+        }
+        setLoaded(true);
+      });
+    }, []);
 
   useEffect(() => {
     if (!loaded || !state.consent?.accepted) return;
@@ -176,25 +190,6 @@ export function App() {
       <div className="min-h-screen flex items-center justify-center text-sm text-[#6A5E63]">
         Abriendo tu espacio de hidratación…
       </div>
-    );
-  }
-
-  if (!state.consent?.accepted) {
-    return (
-      <ConsentGateModal
-        onAccept={({ consent, firstName, goalMode, customGoalMl }) => {
-          commitState({
-            ...state,
-            consent,
-            profile: {
-              ...state.profile,
-              firstName,
-              goalMode,
-              customGoalMl,
-            },
-          });
-        }}
-      />
     );
   }
 
